@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Journey of a Medical Device | BCH & The Pediatric Venture Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B3A5C;
+    --sky: #4A90D9;
+    --teal: #2AA198;
+    --coral: #E8735A;
+    --gold: #E8B44A;
+    --plum: #7B5EA7;
+    --sage: #5B8C6F;
+    --rose: #D4748A;
+    --bone: #FAF7F2;
+    --warm-gray: #E8E2DA;
+    --dark: #2C2C2C;
+    --text: #3D3D3D;
+    --light-text: #6B6B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bone);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: linear-gradient(160deg, var(--navy) 0%, #2A5A8C 50%, var(--sky) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 80%;
+    height: 150%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+    padding: 6px 18px;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 5vw, 60px);
+    color: white;
+    line-height: 1.2;
+    max-width: 800px;
+    margin-bottom: 24px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+
+  .hero p.tagline {
+    color: rgba(255,255,255,0.9);
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: clamp(16px, 2vw, 20px);
+    max-width: 560px;
+    margin-bottom: 50px;
+    font-weight: 300;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeDown 0.8s ease 0.6s both;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: white;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .hero-stat .label {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    letter-spacing: 1px;
+    animation: bounce 2s ease infinite;
+  }
+
+  .scroll-hint::after {
+    content: '↓';
+    display: block;
+    text-align: center;
+    margin-top: 4px;
+    font-size: 18px;
+  }
+
+  sup.ref {
+    font-size: 10px;
+    color: #4A90D9;
+    font-weight: 600;
+    vertical-align: super;
+    line-height: 0;
+    margin-left: 1px;
+    cursor: default;
+  }
+
+  /* INTRO */
+  .intro {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 100px 24px 80px;
+    text-align: center;
+  }
+
+  .intro h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .intro p {
+    font-size: 18px;
+    color: var(--light-text);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 24px 100px;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--warm-gray), var(--navy), var(--warm-gray));
+    transform: translateX(-50%);
+  }
+
+  .stage {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .stage.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stage:nth-child(odd) { flex-direction: row; }
+  .stage:nth-child(even) { flex-direction: row-reverse; }
+
+  .stage-dot {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    border: 3px solid var(--bone);
+    box-shadow: 0 0 0 3px var(--navy);
+  }
+
+  .stage-content {
+    width: calc(50% - 50px);
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .stage-content:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .stage:nth-child(odd) .stage-content { margin-right: auto; }
+  .stage:nth-child(even) .stage-content { margin-left: auto; }
+
+  .stage-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .stage-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .stage-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  .stage-duration {
+    display: inline-block;
+    background: var(--bone);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--light-text);
+    margin-bottom: 12px;
+  }
+
+  .stage-desc {
+    font-size: 15px;
+    color: var(--light-text);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .stage-activities {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 16px;
+  }
+
+  .stage-activities li {
+    font-size: 14px;
+    color: var(--text);
+    padding: 4px 0 4px 20px;
+    position: relative;
+  }
+
+  .stage-activities li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  .stage-cost {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--warm-gray);
+  }
+
+  .stage-cost .amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+  }
+
+  .stage-cost .cost-label {
+    font-size: 13px;
+    color: var(--light-text);
+  }
+
+  .pvs-comment {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #F0F7FF;
+    border-left: 3px solid #4A90D9;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #1B3A5C;
+    line-height: 1.55;
+  }
+
+  .pvs-comment strong {
+    color: #4A90D9;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Stage colors */
+  .stage-1 .stage-number { background: var(--teal); }
+  .stage-1 .stage-dot { background: var(--teal); }
+  .stage-1 .stage-cost .amount { color: var(--teal); }
+  .stage-1 .stage-activities li::before { background: var(--teal); }
+
+  .stage-2 .stage-number { background: var(--sky); }
+  .stage-2 .stage-dot { background: var(--sky); }
+  .stage-2 .stage-cost .amount { color: var(--sky); }
+  .stage-2 .stage-activities li::before { background: var(--sky); }
+
+  .stage-3 .stage-number { background: var(--plum); }
+  .stage-3 .stage-dot { background: var(--plum); }
+  .stage-3 .stage-cost .amount { color: var(--plum); }
+  .stage-3 .stage-activities li::before { background: var(--plum); }
+
+  .stage-4 .stage-number { background: var(--coral); }
+  .stage-4 .stage-dot { background: var(--coral); }
+  .stage-4 .stage-cost .amount { color: var(--coral); }
+  .stage-4 .stage-activities li::before { background: var(--coral); }
+
+  .stage-5 .stage-number { background: var(--gold); }
+  .stage-5 .stage-dot { background: var(--gold); }
+  .stage-5 .stage-cost .amount { color: var(--gold); }
+  .stage-5 .stage-activities li::before { background: var(--gold); }
+
+  .stage-6 .stage-number { background: var(--sage); }
+  .stage-6 .stage-dot { background: var(--sage); }
+  .stage-6 .stage-cost .amount { color: var(--sage); }
+  .stage-6 .stage-activities li::before { background: var(--sage); }
+
+  /* SUMMARY BAR */
+  .summary-section {
+    background: var(--navy);
+    padding: 80px 24px;
+    color: white;
+  }
+
+  .summary-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .summary-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .summary-section .subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    margin-bottom: 50px;
+    font-weight: 300;
+  }
+
+  .cost-bar-container {
+    margin-bottom: 48px;
+  }
+
+  .cost-bar {
+    display: flex;
+    height: 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .cost-bar-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    transition: flex-grow 0.8s ease;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .cost-bar-segment:hover {
+    filter: brightness(1.15);
+  }
+
+  .cost-bar-segment span {
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  .bar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* TOTALS */
+  .totals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .total-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+
+  .total-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.12);
+  }
+
+  .total-card .card-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .total-card .card-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .total-card .card-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* REALITY CHECK */
+  .reality {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 100px 24px;
+    text-align: center;
+  }
+
+  .reality h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 40px;
+  }
+
+  .reality-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    text-align: left;
+    margin-bottom: 40px;
+  }
+
+  .reality-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .reality-card .rc-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .reality-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .reality-card p {
+    font-size: 14px;
+    color: var(--light-text);
+    line-height: 1.6;
+  }
+
+  /* PVS SECTION */
+  .pvs-section {
+    background: linear-gradient(160deg, #F0F7FF 0%, var(--bone) 100%);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .pvs-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .pvs-section .pvs-sub {
+    font-size: 18px;
+    color: var(--light-text);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    font-weight: 300;
+  }
+
+  .pvs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .pvs-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease;
+  }
+
+  .pvs-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .pvs-card .pvs-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin: 0 auto 16px;
+  }
+
+  .pvs-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .pvs-card p {
+    font-size: 14px;
+    color: var(--light-text);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--light-text);
+    font-size: 13px;
+    border-top: 1px solid var(--warm-gray);
+  }
+
+  .footer strong {
+    color: var(--navy);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .timeline::before { left: 24px; }
+    .stage { flex-direction: column !important; }
+    .stage-dot { left: 24px; top: 0; }
+    .stage-content { width: calc(100% - 60px); margin-left: 60px !important; margin-right: 0 !important; }
+    .hero-stats { gap: 32px; }
+    .reality-grid { grid-template-columns: 1fr; }
+    .pvs-grid { grid-template-columns: 1fr; }
+    .totals-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* NAV */
+  .page-nav {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 100;
+  }
+
+  .page-nav a {
+    display: inline-block;
+    background: rgba(15,38,64,0.9);
+    backdrop-filter: blur(10px);
+    color: rgba(255,255,255,0.8);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .page-nav a:hover {
+    background: rgba(15,38,64,1);
+    color: #E8B44A;
+    border-color: rgba(232,180,74,0.3);
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* FRAMEWORK PAGE */
+  .framework-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 24px 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #3D3D3D;
+    line-height: 1.75;
+  }
+
+  .framework-page h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: #1B3A5C;
+    margin-bottom: 8px;
+  }
+
+  .framework-page .fw-subtitle {
+    font-size: 16px;
+    color: #6B6B6B;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .framework-page h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #1B3A5C;
+    margin: 36px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E8E2DA;
+  }
+
+  .framework-page h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #4A90D9;
+    margin: 24px 0 12px;
+  }
+
+  .framework-page p {
+    margin-bottom: 12px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="page-nav" id="nav">
+  <a onclick="showPage('journey')">The Journey →</a>
+</div>
+
+<!-- PAGE: FRAMEWORK -->
+<div id="page-framework" class="page active">
+<div class="framework-page">
+
+<!-- HERO HEADER -->
+<div style="text-align: center; padding: 40px 0 20px;">
+  <h1 style="margin-bottom: 4px;">BCH-PVS</h1>
+  <p class="fw-subtitle">Framework Outline</p>
+</div>
+
+<!-- CHARTER -->
+<h2>Charter &#8211; Declaration of intent and guiding principles</h2>
+
+<p>The Charter represents the shared long-term ambition of all participating stakeholders: Boston Children's Hospital, the Pediatric Venture Studio, clinicians, inventors, engineers, operators, scientific contributors, and future partners.</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 24px 0;">
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #2AA198;">
+    <div style="font-size: 24px; font-weight: 700; color: #2AA198; margin-bottom: 6px;">1</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Ambition and Purpose</div>
+    <p style="font-size: 13px; margin: 0;">Build an efficient and scalable model that executes pediatric medical device development, closing the gap from invention to patient use. The goal is to translate BCH technological invention into market innovation in the form of commercial products available to patients and their providers.</p>
+    <p style="font-size: 13px; font-style: italic; color: #2AA198; margin: 8px 0 0;">We act with speed, realism, humility, and discipline.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #4A90D9;">
+    <div style="font-size: 24px; font-weight: 700; color: #4A90D9; margin-bottom: 6px;">2</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Seven-Year Horizon and Durability</div>
+    <p style="font-size: 13px; margin: 0;">A seven-year commitment reflects the true cycle of device development through clinical and regulatory milestones. The Charter is meant to outlast individuals, roles, or leadership transitions. The mission must continue even as people change.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #7B5EA7;">
+    <div style="font-size: 24px; font-weight: 700; color: #7B5EA7; margin-bottom: 6px;">3</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Commitment of All Parties</div>
+    <p style="font-size: 13px; margin: 0;">MSAs and SOW agreements govern scope of work and expense. The Charter holds intent, alignment, and long-term responsibility. All stakeholders commit to this mission as a shared venture, not a transactional engagement.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #E8735A;">
+    <div style="font-size: 24px; font-weight: 700; color: #E8735A; margin-bottom: 6px;">4</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Strategic Portfolio Balance</div>
+    <p style="font-size: 13px; margin: 0;">Approximately 80% of programs should carry commercial viability, with up to 20% advancing for clinical need alone. This maintains sustainability without abandoning humanitarian impact. Both outcomes matter.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #E8B44A;">
+    <div style="font-size: 24px; font-weight: 700; color: #E8B44A; margin-bottom: 6px;">5</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Scalability and Transferability</div>
+    <p style="font-size: 13px; margin: 0;">Success is more than devices; it is the creation of a reproducible engine. The model should be learnable and eventually exportable to others. The ambition extends beyond BCH.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #5B8C6F;">
+    <div style="font-size: 24px; font-weight: 700; color: #5B8C6F; margin-bottom: 6px;">6</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Knowledge Continuity</div>
+    <p style="font-size: 13px; margin: 0;">Insights, failures, testing data, and regulatory learnings must carry forward across programs. The system should compound intelligence, not restart with each project. Knowledge must survive people.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #D4748A;">
+    <div style="font-size: 24px; font-weight: 700; color: #D4748A; margin-bottom: 6px;">7</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Ecosystem Development</div>
+    <p style="font-size: 13px; margin: 0;">The Studio will cultivate a network spanning regulatory, quality, engineering, clinical expertise, product development, investors and strategics. The ecosystem should strengthen execution and financing readiness over time.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #4A90D9;">
+    <div style="font-size: 24px; font-weight: 700; color: #4A90D9; margin-bottom: 6px;">8</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Policy, Advocacy and Market Access</div>
+    <p style="font-size: 13px; margin: 0;">The model may support constructive advocacy to improve pathways for pediatric device approval, reimbursement and adoption. The goal is not politics, but access: enabling faster entry to market and fair coverage for children.</p>
+  </div>
+
+  <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.05); border-left: 4px solid #1B3A5C;">
+    <div style="font-size: 24px; font-weight: 700; color: #1B3A5C; margin-bottom: 6px;">9</div>
+    <div style="font-family: 'DM Serif Display', serif; font-size: 15px; color: #1B3A5C; margin-bottom: 6px;">Continued Funding Support at NewCo Stage</div>
+    <p style="font-size: 13px; margin: 0;">If a program transitions to NewCo but external capital is unavailable, BCH may elect to continue financing development to preserve momentum and prevent loss of clinical opportunity. This support would bridge to commercialization readiness or investor entry. The intent is to support continued development of pediatric devices that would be otherwise stranded due to funding gaps.</p>
+  </div>
+
+</div>
+
+<!-- PVS ORGANIZATION -->
+<h2>PVS Organization</h2>
+
+<div style="display: flex; gap: 40px; align-items: center; margin: 24px 0;">
+  <div style="flex: 1;">
+    <p><strong>Purpose:</strong> organized as a Delaware C-Corp to develop and commercialize innovative devices for treatment of pediatric conditions</p>
+    <p><strong>Governance:</strong> Five directors is composed of the PVS Founders and two independents.</p>
+  </div>
+  <div style="flex-shrink: 0; width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(#1B3A5C 0% 15%, #4A90D9 15% 80%, #E8B44A 80% 100%); position: relative; box-shadow: 0 2px 12px rgba(0,0,0,0.1);">
+    <div style="position: absolute; inset: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column;">
+      <span style="font-family: 'DM Serif Display', serif; font-size: 14px; color: #1B3A5C;">Ownership</span>
+    </div>
+  </div>
+</div>
+<div style="display: flex; gap: 16px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #1B3A5C;"></div><span style="font-size: 13px; color: #6B6B6B;">BCH 15%</span></div>
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #4A90D9;"></div><span style="font-size: 13px; color: #6B6B6B;">Founding Management 65%</span></div>
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #E8B44A;"></div><span style="font-size: 13px; color: #6B6B6B;">Option Pool 20%</span></div>
+</div>
+
+<!-- CONTRACTING -->
+<h2>PVS / BCH Contracting Relationship</h2>
+
+<div style="display: flex; gap: 0; margin: 24px 0; align-items: stretch;">
+  <div style="flex: 1; background: #1B3A5C; border-radius: 12px 0 0 12px; padding: 20px; color: white;">
+    <div style="font-family: 'DM Serif Display', serif; font-size: 16px; margin-bottom: 8px;">Master Services Agreement</div>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.8); margin: 0;">Establishment funding to secure a site, organize, staff and equip the PVS for startup</p>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.8); margin: 6px 0 0;">Assignment of intellectual property rights</p>
+    <p style="font-size: 13px; color: rgba(255,255,255,0.8); margin: 6px 0 0;">Reporting requirements</p>
+  </div>
+  <div style="width: 3px; background: #E8B44A;"></div>
+  <div style="flex: 1; background: white; border: 1px solid #E8E2DA; border-radius: 0 12px 12px 0; padding: 20px;">
+    <div style="font-family: 'DM Serif Display', serif; font-size: 16px; color: #1B3A5C; margin-bottom: 8px;">Project Commissioning</div>
+    <p style="font-size: 13px; margin: 0;">Under the MSA, PVS is commissioned project-by-project through:</p>
+    <p style="font-size: 13px; margin: 6px 0 0;">A Commissioning Letter from BCH, and</p>
+    <p style="font-size: 13px; margin: 6px 0 0;">A Statement of Work (SOW) defining deliverables, timelines, and budget.</p>
+  </div>
+</div>
+
+<!-- SELECTION COMMITTEE -->
+<h2>Selection Committee</h2>
+
+<p>A project enters the PVS development pipeline upon approval by the BCH/PVS Selection Committee. The Committee is composed of BCH-appointed stakeholders, which include representatives from TIDO, staff clinicians and researchers, trustees, hospital executives and independent domain experts. Its role is to evaluate candidate projects and determine whether they are suitable for development by PVS.</p>
+
+<!-- Funnel -->
+<div style="text-align: center; margin: 32px 0;">
+  <div style="display: inline-block;">
+    <div style="width: 400px; height: 44px; background: #E8E2DA; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #6B6B6B;">Submitted Inventions & Concepts</div>
+    <div style="width: 340px; height: 44px; background: #4A90D9; margin: 2px auto 0; border-radius: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: white;">Selection Committee Review</div>
+    <div style="width: 260px; height: 44px; background: #1B3A5C; margin: 2px auto 0; border-radius: 0 0 8px 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: #E8B44A;">Commissioned Programs</div>
+  </div>
+</div>
+
+<p>Project evaluation is based on rigorous criteria, including:</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px;">
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Unmet clinical need</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Technology strength and maturity</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">IP status</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Regulatory feasibility and pathway</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Clinical validation approach</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Value proposition for providers, payers, and patients</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Product economics including reimbursement consideration, COGS and margins</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Market potential</span>
+  <span style="background: #EFF6FD; color: #1B3A5C; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Relevance to strategic acquirers</span>
+</div>
+
+<p>It also assesses the inventor's involvement and.</p>
+
+<p>The Selection Committee process operates as follows:</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">a. PVS performs independent due diligence on each submitted invention or concept.</p>
+  <p style="margin: 0;">b. PVS prepares and submits a standardized review package summarizing feasibility, risks, opportunities, regulatory pathways, and development needs.</p>
+  <p style="margin: 0;">c. The Selection Committee meets with the inventors, define the expectation with them, reviews the PVS package, and votes on whether to advance the project.</p>
+  <p style="margin: 0;">d. If approved, BCH formally commissions PVS to run the program.</p>
+</div>
+
+<p>Commissioned programs then proceed into PreCo development and may later transition to NewCo formation based on advancement milestones and strategic triggers.</p>
+
+<!-- PRECO / NEWCO -->
+<h2>PreCo &amp; NewCo Operating Principles</h2>
+
+<!-- Flow diagram -->
+<div style="display: flex; align-items: center; gap: 0; margin: 28px 0; text-align: center;">
+  <div style="flex: 1; background: #4A90D9; border-radius: 10px 0 0 10px; padding: 16px 12px; color: white;">
+    <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">PreCo</div>
+    <div style="font-size: 11px; opacity: 0.8;">Inside PVS</div>
+  </div>
+  <div style="flex: 0 0 auto; background: #E8B44A; padding: 10px 16px; color: #1B3A5C; font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">TRIGGER</div>
+  <div style="flex: 1; background: #1B3A5C; border-radius: 0 10px 10px 0; padding: 16px 12px; color: white;">
+    <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px;">NewCo</div>
+    <div style="font-size: 11px; opacity: 0.8;">Independent entity</div>
+  </div>
+</div>
+
+<h3>PRECO</h3>
+<p>A PreCo is a discrete dedicated pre-incorporation formal development program that the studio advances through feasibility, strategy, and de-risking prior to NewCo creation.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">Invention rights are optioned from BCH to PVS to permit free use of technology</p>
+  <p style="margin: 0;">New intellectual property is assigned to BCH as contracted work product</p>
+  <p style="margin: 0;">PVS maintains PreCo asset register, transferrable to NewCo</p>
+</div>
+<p>PVS will reach upfront agreement with inventors and other stakeholders on future equity allocation at point of NewCo creation (ideally, standardized terms).</p>
+
+<h3>NEWCO</h3>
+<p>A NewCo is the incorporation of a PreCo. The NewCo creation decision is based on:</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">Additional capital requirements or fundraising opportunity</p>
+  <p style="margin: 0;">Strategic partnership for focused product development</p>
+  <p style="margin: 0;">Corporate liability protection</p>
+  <p style="margin: 0;">Additional resource requirements beyond the capacity of PVS</p>
+  <p style="margin: 0;">Attracting highest caliber dedicated management with equity incentives</p>
+</div>
+
+<p>PVS will transfer to NewCo ownership all the assets of the associated PreCo:</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">Intellectual Capital including experimental records, data files, correspondence</p>
+  <p style="margin: 0;">Related physical assets acquired during development (register)</p>
+  <p style="margin: 0;">Option rights to patent filings</p>
+</div>
+
+<p>BCH will commit $xM working capital to NewCo to be released in tranches based on a achievement of milestones according to an approved NewCo business plan proposal. That funding will be non-dilutive to NewCo.</p>
+
+<!-- NewCo Ownership pie -->
+<div style="display: flex; gap: 40px; align-items: center; margin: 28px 0;">
+  <div style="flex: 1;">
+    <p><strong>Newco Ownership</strong></p>
+    <p>Proposed allocation NewCo C-Corp at founding (Team is 50%, excluding PVS Core partners)</p>
+  </div>
+  <div style="flex-shrink: 0; width: 180px; height: 180px; border-radius: 50%; background: conic-gradient(#1B3A5C 0% 20%, #4A90D9 20% 50%, #7B5EA7 50% 80%, #E8735A 80% 95%, #E8B44A 95% 100%); position: relative; box-shadow: 0 2px 12px rgba(0,0,0,0.1);">
+    <div style="position: absolute; inset: 36px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+      <span style="font-family: 'DM Serif Display', serif; font-size: 12px; color: #1B3A5C;">NewCo</span>
+    </div>
+  </div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #1B3A5C;"></div><span style="font-size: 12px; color: #6B6B6B;">BCH 20%</span></div>
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #4A90D9;"></div><span style="font-size: 12px; color: #6B6B6B;">PVS 30%</span></div>
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #7B5EA7;"></div><span style="font-size: 12px; color: #6B6B6B;">Inventor(s) and Advisors 30%</span></div>
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #E8735A;"></div><span style="font-size: 12px; color: #6B6B6B;">NewCo founding CEO 15%</span></div>
+  <div style="display: flex; align-items: center; gap: 6px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #E8B44A;"></div><span style="font-size: 12px; color: #6B6B6B;">Option pool 5%</span></div>
+</div>
+
+<p>If external capital is required beyond that supplied by BCH, NewCo will sell preferred equity at a price determined by the NewCo board.</p>
+
+<p><strong>PVS involvement post NewCo:</strong></p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">NewCo will operate as a virtual entity hosted by PVS</p>
+  <p style="margin: 0;">NewCo executes a Management Services Agreement with PVS to continue to provide engineering, quality control, regulatory affairs, facilities, preclinical and clinical studies, human resource services on vendor terms</p>
+  <p style="margin: 0;">NewCo becomes the BCH licensee and regulatory sponsor</p>
+</div>
+
+<!-- MUTUALIZED MODEL -->
+<h2>PVS Mutualized Model</h2>
+
+<!-- Hub and spoke -->
+<div style="position: relative; width: 100%; max-width: 500px; height: 380px; margin: 32px auto;">
+  <!-- Core center -->
+  <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 140px; height: 140px; border-radius: 50%; background: linear-gradient(135deg, #1B3A5C, #2A5A8C); display: flex; align-items: center; justify-content: center; flex-direction: column; color: white; z-index: 2; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+    <div style="font-family: 'DM Serif Display', serif; font-size: 18px;">CORE</div>
+    <div style="font-size: 11px; opacity: 0.7;">10-13 FTE</div>
+  </div>
+  <!-- Spokes -->
+  <div style="position: absolute; left: 50%; top: 6%; transform: translateX(-50%); width: 90px; height: 90px; border-radius: 50%; background: #2AA198; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 2;">Pod A</div>
+  <div style="position: absolute; right: 6%; top: 28%; width: 90px; height: 90px; border-radius: 50%; background: #4A90D9; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 2;">Pod B</div>
+  <div style="position: absolute; right: 12%; bottom: 10%; width: 90px; height: 90px; border-radius: 50%; background: #7B5EA7; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 2;">Pod C</div>
+  <div style="position: absolute; left: 12%; bottom: 10%; width: 90px; height: 90px; border-radius: 50%; background: #E8735A; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 2;">Pod D</div>
+  <div style="position: absolute; left: 6%; top: 28%; width: 90px; height: 90px; border-radius: 50%; background: #E8B44A; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 2;">Pod E</div>
+  <!-- Lines behind circles -->
+  <svg style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;" viewBox="0 0 500 380">
+    <line x1="250" y1="190" x2="250" y2="52" stroke="#E8E2DA" stroke-width="2"/>
+    <line x1="250" y1="190" x2="425" y2="130" stroke="#E8E2DA" stroke-width="2"/>
+    <line x1="250" y1="190" x2="390" y2="310" stroke="#E8E2DA" stroke-width="2"/>
+    <line x1="250" y1="190" x2="110" y2="310" stroke="#E8E2DA" stroke-width="2"/>
+    <line x1="250" y1="190" x2="75" y2="130" stroke="#E8E2DA" stroke-width="2"/>
+  </svg>
+</div>
+
+<h3>CORE</h3>
+<p>The Core Team provides strategy, shared expertise, and operational support across all "Pods" (defined below).</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 16px;">
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">General Management and Strategic Direction</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Medical and Clinical Affairs</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Business and Market Strategy</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Program Management and Portfolio Coordination</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Technology and AI Development Enablement</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Quality Management System and Risk</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Regulatory Strategy</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Reimbursement, Health Economics and Policy Advocacy</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Operations, Resourcing and Infrastructure</span>
+  <span style="background: #1B3A5C; color: white; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 500;">Education, Training and Knowledge Transfer</span>
+</div>
+
+<p>~ 8-10 partners + 2-3 support functions = ~10-13 FTE</p>
+<p>All employees hold equity in the Studio. Profile for those functions are hands-on executives, with at least 15 years of experience in their area of expertise in the medical device field.</p>
+
+<h3>PODS</h3>
+<p>A Pod is a dedicated mini team execution unit driving one device program forward with singular focus. The Pod is led by the future NewCo CEO supported by staff engineers, consultants and CROs. Pod staff is expected to transfer to NewCo with appropriate equity incentives. Pods are commissioned by an SOW submitted by PVS to BCH.</p>
+
+<p>Each Statement of Work (SOW) will comprise a development program with defined detailed workstreams needed to advance the device from concept through FDA clearance. Not all the development tasks listed below will be included in every SOW.</p>
+
+<p>Given the iterative nature of early device development, each SOW will reflect only the workstreams needed at that stage and may omit activities not yet required for progress, regulatory readiness, or risk reduction. The parties agree that SOWs will be intentionally structured in a streamlined and lightweight format to maintain speed, flexibility, and the ability to pivot quickly as new data emerges. Additional tasks may be added or deferred in subsequent SOWs as the program evolves.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px;">
+  <span style="background: #E8F5F0; color: #2AA198; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Regulatory Strategy</span>
+  <span style="background: #EFF6FD; color: #4A90D9; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Quality &amp; Risk Management</span>
+  <span style="background: #F3EFF8; color: #7B5EA7; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Engineering &amp; Prototyping</span>
+  <span style="background: #FDEEEA; color: #E8735A; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Preclinical Strategy</span>
+  <span style="background: #FDF8EB; color: #B8922A; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Verification &amp; Validation</span>
+  <span style="background: #F0F7F3; color: #5B8C6F; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Clinical Strategy</span>
+  <span style="background: #F9EEF1; color: #D4748A; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Manufacturing &amp; Supply Chain</span>
+  <span style="background: #EFF6FD; color: #4A90D9; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Commercialization Preparation</span>
+  <span style="background: #F2F2F2; color: #3D3D3D; padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600;">Budget, Timeline &amp; Milestones</span>
+</div>
+
+<!-- MILESTONES -->
+<h2>Milestones</h2>
+<p>Milestones can be tied to:</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">Prototype generations</p>
+  <p style="margin: 0;">Verification test completion</p>
+  <p style="margin: 0;">Preclinical completion</p>
+  <p style="margin: 0;">Regulatory interactions</p>
+  <p style="margin: 0;">NewCo readiness</p>
+</div>
+<p>Clear Go / No-Go decision points for tranche funding release</p>
+
+<p>PVS will use its best efforts to execute the development work in accordance with the applicable SOW but PVS, BCH, and the NewCo shall retain the flexibility to adjust scope, sequencing, resource allocation, and milestones to reflect new information, accelerate execution, address risks, or redirect efforts for the benefit of the program. This adaptability is a necessary condition of innovation and fast execution and is expected throughout the life of the project.</p>
+
+<p>Project status, changes in scope, and updated priorities will be communicated through regular progress updates and reflected in SOW amendments only when significant materially necessary.</p>
+
+<!-- IP -->
+<h2>Intellectual Property</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">All IP created by PVS during PreCo development is assigned to BCH as work product.</p>
+  <p style="margin: 0;">BCH options relevant patent rights to enable PreCo product development</p>
+  <p style="margin: 0;">NewCo executes license agreement at time of company formation</p>
+  <p style="margin: 0;">New IP creation by NewCo is assigned to NewCo</p>
+</div>
+
+<!-- FINANCING -->
+<h2>Financing</h2>
+<p>MSA will include budget for start-up cost &amp; first two years of operation:</p>
+<div style="display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; padding-left: 16px; border-left: 2px solid #E8E2DA;">
+  <p style="margin: 0;">core salaries</p>
+  <p style="margin: 0;">business planning</p>
+  <p style="margin: 0;">legal expense</p>
+  <p style="margin: 0;">facilities rental and buildout</p>
+  <p style="margin: 0;">funds to initiate two projects immediately, with set milestones based on SOWs</p>
+</div>
+<p>MSA will include annual coverage of the Core, starting year three</p>
+<p>SOW-specific direct expense will be budgeted structured per project according to execution needs</p>
+<p>SOWs may be fixed-fee, milestone-based, or time-and-materials, depending on maturity of requirements and certainty of scope</p>
+<p>Management and staff compensation will be consistent with fair-market value and standard med-device R&amp;D contracting norms</p>
+
+</div>
+</div>
+
+<!-- PAGE: JOURNEY -->
+<div id="page-journey" class="page">
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Boston Children's Hospital<br><span style="color: rgba(255,255,255,0.7); font-size: 0.6em;">&</span><br>The Pediatric Venture Studio</h1>
+  <div style="font-family: 'DM Serif Display', serif; font-style: italic; font-size: clamp(22px, 3vw, 32px); color: #E8B44A; letter-spacing: 1.5px; margin-bottom: 60px; animation: fadeDown 0.8s ease 0.3s both;">Impact, earned.</div>
+  <div style="width: 60px; height: 1px; background: rgba(255,255,255,0.2); margin: 0 auto 60px; animation: fadeDown 0.8s ease 0.35s both;"></div>
+  <p class="tagline" style="margin-bottom: 40px; white-space: nowrap;">The Journey of a Medical Device</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="number">5-12</span>
+      <span class="label">Years to market<sup class="ref">1,2,5</sup></span>
+    </div>
+    <div class="hero-stat">
+      <span class="number">$30-54M</span>
+      <span class="label">Average total cost<sup class="ref">1,2</sup></span>
+    </div>
+    <div class="hero-stat">
+      <span class="number">6</span>
+      <span class="label">Major stages</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <p style="font-size: 22px; color: #1B3A5C; font-weight: 400; line-height: 1.7;">Bringing a medical device from concept to patient is a long, expensive, and highly regulated process.</p>
+  <p style="font-size: 18px; color: #6B6B6B; font-weight: 300; line-height: 1.7; margin-top: 12px;">Most people outside the industry underestimate both the time and the cost. Here's what it really looks like.</p>
+</section>
+
+<!-- THE GAP -->
+<section style="max-width: 880px; margin: 0 auto; padding: 0 24px 80px;">
+  <h2 style="font-family: 'DM Serif Display', serif; font-size: 32px; color: #1B3A5C; text-align: center; margin-bottom: 12px;">The Gap</h2>
+  <p style="text-align: center; color: #6B6B6B; font-size: 16px; margin-bottom: 48px; font-weight: 300; max-width: 640px; margin-left: auto; margin-right: auto;">Most pediatric device inventions never reach patients. The gap between a promising concept and a commercial product is known as the Valley of Death. The Venture Studio exists to bridge it.</p>
+
+  <!-- DIVIDER -->
+  <div style="display: flex; align-items: center; gap: 16px; margin: 0 0 32px;">
+    <div style="flex: 1; height: 1px; background: #E8E2DA;"></div>
+    <span style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #999; font-weight: 500;">how</span>
+    <div style="flex: 1; height: 1px; background: #E8E2DA;"></div>
+  </div>
+
+  <!-- PVS PATH -->
+  <div style="margin-top: 32px;">
+    <p style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #2AA198; font-weight: 600; margin-bottom: 12px;">Venture Studio Path</p>
+    <div style="display: flex; align-items: center; gap: 0; height: 52px; margin-bottom: 12px;">
+      <div style="background: #2AA198; border-radius: 10px 0 0 10px; height: 100%; flex: 0 0 100px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 11px; font-weight: 600; color: white;">Invention</span>
+      </div>
+      <div style="background: #4A90D9; height: 100%; flex: 0 0 80px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 11px; font-weight: 600; color: white;">Patent</span>
+      </div>
+      <div style="background: #1B3A5C; height: 100%; flex: 1; display: flex; align-items: center; justify-content: center; border: 2px solid #E8B44A;">
+        <span style="font-size: 13px; font-weight: 700; color: #E8B44A; letter-spacing: 0.5px;">PVS Builds It</span>
+      </div>
+      <div style="background: #E8B44A; height: 100%; flex: 0 0 100px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 11px; font-weight: 600; color: white;">Strategic</span>
+      </div>
+      <div style="background: #5B8C6F; border-radius: 0 10px 10px 0; height: 100%; flex: 0 0 100px; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 12px; font-weight: 700; color: white;">Patient.</span>
+      </div>
+    </div>
+    <p style="font-size: 14px; color: #6B6B6B; line-height: 1.6;">PVS takes inventions from the academic pipeline, builds them into real products, and hands them to a commercial partner who brings them to patients.</p>
+  </div>
+</section>
+
+<!-- DEVICE CLASSES -->
+<section style="max-width: 800px; margin: 0 auto; padding: 0 24px 80px;">
+  <h2 style="font-family: 'DM Serif Display', serif; font-size: 32px; color: #1B3A5C; text-align: center; margin-bottom: 12px;">Not All Devices Are Equal</h2>
+  <p style="text-align: center; color: #6B6B6B; font-size: 16px; margin-bottom: 24px; font-weight: 300;">The FDA groups medical devices into three classes based on risk to the patient.</p>
+  <p style="text-align: center; color: #6B6B6B; font-size: 14px; margin-bottom: 32px; max-width: 640px; margin-left: auto; margin-right: auto;"><strong style="color: #3D3D3D;">Class I</strong> covers simple, low-risk products like bandages and tongue depressors. They need minimal oversight and are not the focus of the Venture Studio. The two classes that matter for our work are:</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+    <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border-top: 4px solid #4A90D9;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <div style="background: #EBF0F9; color: #4A90D9; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;">II</div>
+        <span style="font-family: 'DM Serif Display', serif; font-size: 22px; color: #1B3A5C;">Class II</span>
+      </div>
+      <p style="font-size: 14px; color: #3D3D3D; line-height: 1.7; margin-bottom: 14px;"><strong>Moderate risk.</strong> Devices that interact with the body but have a known safety profile. FDA clears them by comparing them to an existing device already on the market (a "predicate").</p>
+      <p style="font-size: 14px; color: #3D3D3D; line-height: 1.7; margin-bottom: 16px;">Clinical trials sometimes required, often not.</p>
+      <div style="border-top: 1px solid #E8E2DA; padding-top: 14px;">
+        <p style="font-size: 13px; color: #6B6B6B; margin-bottom: 6px;"><strong style="color: #3D3D3D;">Examples:</strong> Surgical sutures, powered wheelchairs, infusion pumps, catheters, orthopedic plates & screws</p>
+        <p style="font-size: 13px; color: #6B6B6B; margin-bottom: 6px;"><strong style="color: #3D3D3D;">FDA pathway:</strong> 510(k) clearance</p>
+        <p style="font-size: 13px; color: #6B6B6B;"><strong style="color: #3D3D3D;">~43% of all medical devices</strong></p>
+      </div>
+    </div>
+    <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border-top: 4px solid #E8735A;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+        <div style="background: #FDEEEA; color: #E8735A; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px;">III</div>
+        <span style="font-family: 'DM Serif Display', serif; font-size: 22px; color: #1B3A5C;">Class III</span>
+      </div>
+      <p style="font-size: 14px; color: #3D3D3D; line-height: 1.7; margin-bottom: 14px;"><strong>High risk.</strong> Devices that sustain life or are permanently implanted. Think heart valves, pacemakers, cochlear implants. FDA demands the highest level of scientific proof before approval.</p>
+      <p style="font-size: 14px; color: #3D3D3D; line-height: 1.7; margin-bottom: 16px;">Clinical trials almost always required. No shortcut.</p>
+      <div style="border-top: 1px solid #E8E2DA; padding-top: 14px;">
+        <p style="font-size: 13px; color: #6B6B6B; margin-bottom: 6px;"><strong style="color: #3D3D3D;">Examples:</strong> Heart valves, pacemakers, cochlear implants, defibrillators, implanted prostheses</p>
+        <p style="font-size: 13px; color: #6B6B6B; margin-bottom: 6px;"><strong style="color: #3D3D3D;">FDA pathway:</strong> PMA (Premarket Approval)</p>
+        <p style="font-size: 13px; color: #6B6B6B;"><strong style="color: #3D3D3D;">~10% of all medical devices</strong></p>
+      </div>
+    </div>
+  </div>
+  <p style="text-align: center; color: #6B6B6B; font-size: 14px; margin-top: 24px; font-style: italic;">The Pediatric Venture Studio works across both classifications. Here's how.</p>
+</section>
+
+<!-- THE PROBLEM -->
+<section style="max-width: 800px; margin: 0 auto; padding: 0 24px 40px;">
+  <div style="background: linear-gradient(135deg, #1B3A5C 0%, #2A5A8C 100%); border-radius: 20px; padding: 48px 40px; color: white; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -40%; right: -20%; width: 60%; height: 160%; background: radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, transparent 70%); pointer-events: none;"></div>
+    <h2 style="font-family: 'DM Serif Display', serif; font-size: 28px; margin-bottom: 16px; position: relative;">The Problem</h2>
+    <p style="font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.85); margin-bottom: 20px; position: relative;">Adult medicine has thousands of proven devices. Pediatric medicine often has none. Children are not small adults. Their anatomy is different, their bodies are growing, and devices designed for adults simply do not fit.</p>
+    <p style="font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.85); margin-bottom: 20px; position: relative;">Today, pediatric surgeons improvise. They modify adult devices in the operating room, use tools off-label, or go without. Children wait.</p>
+    <p style="font-size: 16px; line-height: 1.75; color: rgba(255,255,255,0.85); position: relative;">The market won't fix this alone. Pediatric patient populations are small. The commercial return rarely justifies the investment. This is the gap the Venture Studio exists to close.</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO STRATEGY -->
+<section style="max-width: 880px; margin: 0 auto; padding: 20px 24px 80px;">
+  <h2 style="font-family: 'DM Serif Display', serif; font-size: 32px; color: #1B3A5C; text-align: center; margin-bottom: 12px;">Two Engines, One Mission</h2>
+  <p style="text-align: center; color: #6B6B6B; font-size: 16px; margin-bottom: 40px; font-weight: 300; max-width: 640px; margin-left: auto; margin-right: auto;">The PVS portfolio is split 50/50. Both paths serve children. They differ in risk, cost, and speed.</p>
+
+  <!-- 50/50 BAR -->
+  <div style="display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 40px;">
+    <div style="flex: 1; background: linear-gradient(90deg, #E8735A, #D4748A);"></div>
+    <div style="flex: 1; background: linear-gradient(90deg, #4A90D9, #2AA198);"></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 32px;">
+
+    <!-- INNOVATION -->
+    <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border-top: 4px solid #E8735A;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span style="font-family: 'DM Serif Display', serif; font-size: 24px; color: #1B3A5C;">50% Innovation</span>
+      </div>
+      <p style="font-size: 13px; color: #E8735A; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 16px;">HIGH IMPACT · HIGHER RISK · LONGER HORIZON</p>
+
+      <p style="font-size: 15px; color: #3D3D3D; line-height: 1.7; margin-bottom: 16px;">Devices that don't exist yet, for anyone. No adult equivalent to miniaturize, no reference point for the FDA. Original engineering, new science, clinical evidence built from scratch.</p>
+
+      <p style="font-size: 14px; color: #3D3D3D; line-height: 1.7; margin-bottom: 16px;">These may follow different regulatory paths depending on the device:</p>
+
+      <div style="margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #E8735A; flex-shrink: 0; margin-top: 6px;"></div>
+          <p style="font-size: 14px; color: #3D3D3D; line-height: 1.5; margin: 0;"><strong>Class III PMA:</strong> highest risk, full clinical trials required</p>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #E8735A; flex-shrink: 0; margin-top: 6px;"></div>
+          <p style="font-size: 14px; color: #3D3D3D; line-height: 1.5; margin: 0;"><strong>De Novo:</strong> novel moderate-risk devices with no existing reference, clinical data needed</p>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #E8735A; flex-shrink: 0; margin-top: 6px;"></div>
+          <p style="font-size: 14px; color: #3D3D3D; line-height: 1.5; margin: 0;"><strong>Class II with clinical data:</strong> technically moderate risk but breakthrough enough to need clinical proof</p>
+        </div>
+      </div>
+
+      <div style="background: #FDF5F3; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+        <p style="font-size: 13px; color: #3D3D3D; margin: 0; line-height: 1.6;">
+          <strong>Timeline:</strong> 5-12 years<br>
+          <strong>Cost:</strong> $15-54M+<br>
+          <strong>Class III cap:</strong> 20-25% of total portfolio
+        </p>
+      </div>
+
+      <p style="font-size: 14px; color: #6B6B6B; line-height: 1.6; font-style: italic;">Examples: expandable pediatric heart valves, novel neonatal surgical instruments, first-of-kind implantable growth systems</p>
+    </div>
+
+    <!-- MINI-MODS -->
+    <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 2px 16px rgba(0,0,0,0.06); border-top: 4px solid #4A90D9;">
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+        <span style="font-family: 'DM Serif Display', serif; font-size: 24px; color: #1B3A5C;">50% Mini-Mods</span>
+      </div>
+      <p style="font-size: 13px; color: #4A90D9; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 16px;">HIGH EFFICIENCY · LOWER RISK · FASTER TO MARKET</p>
+
+      <p style="font-size: 15px; color: #3D3D3D; line-height: 1.7; margin-bottom: 16px;">Take a device that already works in adults. Re-engineer it for a child's body. The science is proven. The clinical need is validated. What changes is the size, the geometry, and the constraints of growing anatomy.</p>
+
+      <p style="font-size: 14px; color: #3D3D3D; line-height: 1.7; margin-bottom: 16px;">This is not a copy. Miniaturizing a medical device is serious engineering. But the risk is fundamentally lower because the underlying technology already works.</p>
+
+      <div style="margin-bottom: 16px;">
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #4A90D9; flex-shrink: 0; margin-top: 6px;"></div>
+          <p style="font-size: 14px; color: #3D3D3D; line-height: 1.5; margin: 0;"><strong>Clear predicate:</strong> the adult device is the regulatory reference</p>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #4A90D9; flex-shrink: 0; margin-top: 6px;"></div>
+          <p style="font-size: 14px; color: #3D3D3D; line-height: 1.5; margin: 0;"><strong>Proven need:</strong> surgeons are already improvising with adult versions in the OR</p>
+        </div>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px;">
+          <div style="width: 6px; height: 6px; border-radius: 50%; background: #4A90D9; flex-shrink: 0; margin-top: 6px;"></div>
+          <p style="font-size: 14px; color: #3D3D3D; line-height: 1.5; margin: 0;"><strong>Natural buyer:</strong> the company that makes the adult device already has manufacturing, sales, and distribution</p>
+        </div>
+      </div>
+
+      <div style="background: #EFF6FD; border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+        <p style="font-size: 13px; color: #3D3D3D; margin: 0; line-height: 1.6;">
+          <strong>Timeline:</strong> 3-5 years<br>
+          <strong>Cost:</strong> $5-15M<br>
+          <strong>Regulatory:</strong> Mostly Class II 510(k)
+        </p>
+      </div>
+
+      <p style="font-size: 14px; color: #6B6B6B; line-height: 1.6; font-style: italic;">Examples: pediatric orthopedic plates & screws, miniaturized vascular catheters, pediatric-sized laparoscopic instruments, small-bore airway devices</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM CALLOUT -->
+  <div style="background: #F0F7FF; border-radius: 14px; padding: 24px 28px; border-left: 4px solid #1B3A5C;">
+    <p style="font-size: 15px; color: #3D3D3D; line-height: 1.7; margin: 0;"><strong>There are hundreds of Mini-Mod opportunities today</strong> across cardiovascular, orthopedic, neurosurgical, and general surgical specialties. Combined with high-impact innovation programs, this balanced portfolio gives BCH <strong>near-term results and long-term breakthroughs</strong>. More children get devices, sooner.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline">
+
+  <!-- STAGE 0 - SELECTION -->
+  <div class="stage stage-1" style="margin-bottom: 40px;">
+    <div class="stage-dot" style="background: #1B3A5C; box-shadow: 0 0 0 3px #1B3A5C;"></div>
+    <div class="stage-content" style="border: 2px solid #1B3A5C; background: #FAFBFD;">
+      <div class="stage-header">
+        <div class="stage-number" style="background: #1B3A5C;">0</div>
+        <div class="stage-name">Selection</div>
+      </div>
+      <p class="stage-desc">Before any program enters the pipeline, it must pass the Selection Committee: a formal review of unmet clinical need, technology maturity, IP status, regulatory pathway, market potential, and relevance to strategic acquirers. Only programs that pass this filter are commissioned.</p>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        This is the first layer of discipline. The Selection Committee ensures PVS only invests time and resources in programs with a credible path to patients.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 1 -->
+  <div class="stage stage-1">
+    <div class="stage-dot"></div>
+    <div class="stage-content">
+      <div class="stage-header">
+        <div class="stage-number">1</div>
+        <div class="stage-name">Feasibility</div>
+      </div>
+      <div class="stage-duration">6 – 12 months</div>
+      <p class="stage-desc">Can this work? The team investigates whether the idea is technically viable, clinically meaningful, and commercially realistic. Most bad ideas die here, and that's a good thing. Killing a weak concept early saves millions downstream.</p>
+      <ul class="stage-activities">
+        <li>Literature review & prior art search</li>
+        <li>Intellectual property landscape</li>
+        <li>Early concept prototyping & bench testing</li>
+        <li>Regulatory classification assessment</li>
+        <li>Initial clinical & commercial case</li>
+      </ul>
+      <div class="stage-cost">
+        <span class="amount">$0.5-1.5M</span>
+        <span class="cost-label">mostly people & early prototypes</span>
+      </div>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        PVS targets a conservative 50% success rate at this gate. Half of all evaluated programs will not advance to Stage 2. Killing weak concepts early is how we protect the portfolio.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 2 -->
+  <div class="stage stage-2">
+    <div class="stage-dot"></div>
+    <div class="stage-content">
+      <div class="stage-header">
+        <div class="stage-number">2</div>
+        <div class="stage-name">Development</div>
+      </div>
+      <div class="stage-duration">12 – 24 months</div>
+      <p class="stage-desc">The concept becomes a real design. Engineers iterate through dozens of prototypes, run simulations, test materials, and refine until the design is ready to freeze. This is where most of the creative engineering happens. Expect multiple redesigns. That's not failure, it's the process.</p>
+      <ul class="stage-activities">
+        <li>CAD design, FEA simulation, tolerance analysis</li>
+        <li>Rapid prototyping cycles (3D printing, CNC)</li>
+        <li>Material selection & characterization</li>
+        <li>Animal feasibility studies (if applicable)</li>
+        <li>Design History File documentation</li>
+        <li>FDA Pre-Submission meeting preparation</li>
+      </ul>
+      <div class="stage-cost">
+        <span class="amount">$2-5M</span><sup class="ref">1</sup>
+        <span class="cost-label">engineers, prototypes, vendors, testing</span>
+      </div>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        Each program is driven by a dedicated Pod team with singular focus. All design documentation is built to FDA standards (ISO 13485) from day one, not retrofitted later.
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWCO TRIGGER -->
+  <div style="position: relative; margin: 20px 0 20px; z-index: 3;">
+    <div style="max-width: 420px; margin: 0 auto; background: linear-gradient(135deg, #1B3A5C, #2A5A8C); border-radius: 12px; padding: 18px 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+      <div style="font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #E8B44A; font-weight: 600; margin-bottom: 6px;">NewCo Formation Trigger</div>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.55; margin: 0;">Programs remain as PreCo within PVS through feasibility, prototyping, and bench testing. Incorporation into a NewCo is triggered by an external capital raise or first-in-human clinical trial, whichever comes first.</p>
+    </div>
+  </div>
+
+  <!-- STAGE 3 -->
+  <div class="stage stage-3">
+    <div class="stage-dot"></div>
+    <div class="stage-content">
+      <div class="stage-header">
+        <div class="stage-number">3</div>
+        <div class="stage-name">Verification & Validation</div>
+      </div>
+      <div class="stage-duration">9 – 18 months (Class II) · 18 – 24 months (Class III)</div>
+      <p class="stage-desc">Does the device do what it's supposed to? Does it do it safely? Formal testing against international standards, biocompatibility studies, preclinical animal studies, and everything FDA will ask to see before you can even think about human trials. A single failed test can send you back to development.</p>
+      <ul class="stage-activities">
+        <li>Bench verification testing per applicable standards</li>
+        <li>Biocompatibility testing (ISO 10993)</li>
+        <li>Sterilization & packaging validation</li>
+        <li>Preclinical animal studies (GLP if required)</li>
+        <li>Human factors / usability engineering</li>
+        <li>Software validation (if applicable)</li>
+      </ul>
+      <div class="stage-cost">
+        <span class="amount">$2-6M</span>
+        <span class="cost-label">testing labs, CROs, animal studies, compliance</span>
+      </div>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        Access to BCH's animal research facilities accelerates preclinical work. The Core team's shared regulatory and quality expertise means verification protocols are built right the first time. This is also where a Venture Development Partner (strategic) may enter to co-fund V&V with a path to acquisition.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 4 -->
+  <div class="stage stage-4">
+    <div class="stage-dot"></div>
+    <div class="stage-content">
+      <div class="stage-header">
+        <div class="stage-number">4</div>
+        <div class="stage-name">Regulatory & Clinical</div>
+      </div>
+      <div class="stage-duration">12 – 24 months (Class II) · 24 – 48 months (Class III)</div>
+      <p class="stage-desc">The moment of truth, and the biggest check you'll write. For a 510(k) device, you compile the submission and wait for FDA clearance. For a Class III device, you need a pivotal clinical trial with real patients before you can file. Enrollment alone can take over a year. FDA review adds 3-12 months on top. Clinical trials consume 40-60% of the entire program budget.<sup class="ref">4</sup> This is where most of the money goes.</p>
+      <ul class="stage-activities">
+        <li>510(k) or PMA submission preparation</li>
+        <li>Clinical trial (IDE) if required, the largest single cost</li>
+        <li>Site selection, patient enrollment, monitoring</li>
+        <li>FDA review and Q&A cycles</li>
+        <li>CE marking preparation (if international)</li>
+        <li>Clinical evidence documentation</li>
+      </ul>
+      <div class="stage-cost">
+        <span class="amount">$10-25M</span><sup class="ref">1,2,4</sup>
+        <span class="cost-label">clinical trials, sites, CROs, regulatory, FDA fees</span>
+      </div>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        Regulatory and clinical study resources are mutualized across all programs. PVS's concentrated pediatric expertise, combined with BCH's clinical credibility, smooths the path with FDA.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 5 -->
+  <div class="stage stage-5">
+    <div class="stage-dot"></div>
+    <div class="stage-content">
+      <div class="stage-header">
+        <div class="stage-number">5</div>
+        <div class="stage-name">Commercialization</div>
+      </div>
+      <div class="stage-duration">12 – 24 months</div>
+      <p class="stage-desc">FDA says yes. Now what? The device needs to be manufactured at scale, priced, coded for reimbursement, and put into the hands of surgeons. Getting a device cleared is only half the battle. The median time from FDA authorization to Medicare coverage is 5.7 years.<sup class="ref">3</sup> Without reimbursement and market access, a great product can still die on the shelf.</p>
+      <ul class="stage-activities">
+        <li>Manufacturing transfer & supplier qualification</li>
+        <li>Pilot production & process validation</li>
+        <li>Reimbursement coding & payer strategy</li>
+        <li>KOL engagement & training programs</li>
+        <li>Market launch & commercial ramp</li>
+      </ul>
+      <div class="stage-cost">
+        <span class="amount">$5-10M</span>
+        <span class="cost-label">manufacturing, launch, sales, market access</span>
+      </div>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        PVS manages manufacturing transfer and market readiness. The goal is for each device to be acquired or licensed by a commercial partner (strategic) at or before this stage.
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 6 -->
+  <div class="stage stage-6">
+    <div class="stage-dot"></div>
+    <div class="stage-content">
+      <div class="stage-header">
+        <div class="stage-number">6</div>
+        <div class="stage-name">Post-Market & Lifecycle</div>
+      </div>
+      <div class="stage-duration">Ongoing</div>
+      <p class="stage-desc">The journey doesn't end at launch. The device must be monitored in the real world. Complaints tracked. Improvements made. Some devices live for decades. Others evolve into next-generation products. The cycle begins again.</p>
+      <ul class="stage-activities">
+        <li>Post-market surveillance & vigilance</li>
+        <li>Complaint handling & CAPA</li>
+        <li>Product improvements & line extensions</li>
+        <li>Post-market clinical follow-up (if required)</li>
+        <li>End-of-life planning</li>
+      </ul>
+      <div class="stage-cost">
+        <span class="amount">Ongoing</span>
+        <span class="cost-label">part of commercial operations</span>
+      </div>
+      <div class="pvs-comment">
+        <strong>PVS Approach</strong>
+        We can only claim success after we monitor how many patients we helped and confirm that outcomes and safety met expectations. Impact is measured, not assumed.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- HORIZONTAL TIMELINE -->
+<section style="background: var(--navy); padding: 80px 24px; overflow-x: auto;">
+  <div style="max-width: 960px; margin: 0 auto;">
+    <h2 style="font-family: 'DM Serif Display', serif; font-size: 36px; color: white; text-align: center; margin-bottom: 12px;">The Full Picture</h2>
+    <p style="text-align: center; color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 50px; font-weight: 300;">Concept to patient. Width is proportional to average time at each stage.</p>
+
+    <!-- PROPORTIONAL BAR (midpoints: 9, 18, 16.5, 30, 18 = 91.5 months) -->
+    <div style="display: flex; height: 56px; border-radius: 12px; overflow: hidden; margin-bottom: 8px;">
+      <div style="flex-grow: 9; background: #2AA198; display: flex; align-items: center; justify-content: center; position: relative; min-width: 60px;">
+        <span style="font-size: 12px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2); white-space: nowrap;">Feasibility</span>
+      </div>
+      <div style="flex-grow: 18; background: #4A90D9; display: flex; align-items: center; justify-content: center; position: relative; min-width: 80px;">
+        <span style="font-size: 12px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2); white-space: nowrap;">Development</span>
+      </div>
+      <div style="flex-grow: 16; background: #7B5EA7; display: flex; align-items: center; justify-content: center; position: relative; min-width: 60px;">
+        <span style="font-size: 12px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2); white-space: nowrap;">V&V</span>
+      </div>
+      <div style="flex-grow: 30; background: #E8735A; display: flex; align-items: center; justify-content: center; position: relative; min-width: 100px;">
+        <span style="font-size: 13px; font-weight: 700; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2); white-space: nowrap;">Regulatory & Clinical</span>
+      </div>
+      <div style="flex-grow: 18; background: #E8B44A; display: flex; align-items: center; justify-content: center; position: relative; min-width: 80px;">
+        <span style="font-size: 12px; font-weight: 600; color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.2); white-space: nowrap;">Commercialization</span>
+      </div>
+    </div>
+
+    <!-- Duration labels -->
+    <div style="display: flex; margin-bottom: 24px;">
+      <div style="flex-grow: 9; text-align: center; min-width: 60px;"><span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7);">6-12 mo</span></div>
+      <div style="flex-grow: 18; text-align: center; min-width: 80px;"><span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7);">12-24 mo</span></div>
+      <div style="flex-grow: 16; text-align: center; min-width: 60px;"><span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7);">9-24 mo</span></div>
+      <div style="flex-grow: 30; text-align: center; min-width: 100px;"><span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7);">12-48 mo</span></div>
+      <div style="flex-grow: 18; text-align: center; min-width: 80px;"><span style="font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.7);">12-24 mo</span></div>
+    </div>
+
+    <!-- Post-market note -->
+    <p style="text-align: right; font-size: 12px; color: rgba(255,255,255,0.4); font-style: italic; margin-bottom: 40px;">+ Stage 6: Post-Market Surveillance (ongoing)</p>
+
+    <!-- TOTALS -->
+    <div style="display: flex; justify-content: center; gap: 48px; margin-top: 24px; flex-wrap: wrap;">
+      <div style="text-align: center;">
+        <div style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Class II (510k)</div>
+        <div style="font-family: 'DM Serif Display', serif; font-size: 36px; color: white;">~$30M<sup class="ref" style="color: rgba(255,255,255,0.5);">1</sup></div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.4);">5-7 years<sup class="ref" style="color: rgba(255,255,255,0.4);">1,5</sup></div>
+      </div>
+      <div style="width: 1px; background: rgba(255,255,255,0.15); align-self: stretch;"></div>
+      <div style="text-align: center;">
+        <div style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Class III (PMA)</div>
+        <div style="font-family: 'DM Serif Display', serif; font-size: 36px; color: white;">~$54M<sup class="ref" style="color: rgba(255,255,255,0.5);">2</sup></div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.4);">7-12 years<sup class="ref" style="color: rgba(255,255,255,0.4);">2,5</sup></div>
+      </div>
+      <div style="width: 1px; background: rgba(255,255,255,0.15); align-self: stretch;"></div>
+      <div style="text-align: center;">
+        <div style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Success Rate</div>
+        <div style="font-family: 'DM Serif Display', serif; font-size: 36px; color: white;">~50%<sup class="ref" style="color: rgba(255,255,255,0.5);">2</sup></div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.4);">of devices entering development</div>
+      </div>
+      <div style="width: 1px; background: rgba(255,255,255,0.15); align-self: stretch;"></div>
+      <div style="text-align: center;">
+        <div style="font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 6px;">Pediatric Devices</div>
+        <div style="font-family: 'DM Serif Display', serif; font-size: 36px; color: white;">&lt;5%</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.4);">of all FDA-approved devices</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REALITY CHECK -->
+<section class="reality">
+  <h2>Why Pediatric is Harder</h2>
+  <div class="reality-grid">
+    <div class="reality-card">
+      <div class="rc-icon">📏</div>
+      <h3>Smaller Everything</h3>
+      <p>Pediatric anatomy requires miniaturized devices with tighter tolerances. A 3mm valve for a newborn is a fundamentally different engineering challenge than a 25mm adult valve.</p>
+    </div>
+    <div class="reality-card">
+      <div class="rc-icon">📈</div>
+      <h3>Growing Patients</h3>
+      <p>Children grow. A device implanted at age 2 must still function at age 10. This demands expandable, adaptable, or replaceable designs that the adult world rarely considers.</p>
+    </div>
+    <div class="reality-card">
+      <div class="rc-icon">🔬</div>
+      <h3>Tiny Markets</h3>
+      <p>Pediatric conditions are rare. Small patient populations mean limited commercial return, which is why industry avoids them. The children who need these devices are left waiting.</p>
+    </div>
+    <div class="reality-card">
+      <div class="rc-icon">⚖️</div>
+      <h3>Ethical Complexity</h3>
+      <p>Clinical trials in children require extraordinary care, consent from parents, and IRB scrutiny. Enrollment is slow. Every study takes longer and costs more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PVS SECTION -->
+<section class="pvs-section">
+  <h2>What the Venture Studio Changes</h2>
+  <p class="pvs-sub">A shared engine that compounds expertise across every program.</p>
+  <div class="pvs-grid">
+    <div class="pvs-card">
+      <div class="pvs-icon" style="background: #E8F5F0; color: var(--teal);">🧩</div>
+      <h3>Core + Pod</h3>
+      <p>A mutualized Core team (regulatory, quality, clinical, reimbursement) serves all programs. Each device gets a dedicated Pod with singular focus. Shared overhead, dedicated execution.</p>
+    </div>
+    <div class="pvs-card">
+      <div class="pvs-icon" style="background: #EBF0F9; color: var(--sky);">🔁</div>
+      <h3>Compounding Knowledge</h3>
+      <p>Every program teaches the next one. Regulatory strategies, testing protocols, vendor relationships, and FDA interactions carry forward. The studio gets smarter with every device.</p>
+    </div>
+    <div class="pvs-card">
+      <div class="pvs-icon" style="background: #F3EFF8; color: var(--plum);">🤝</div>
+      <h3>Built to Exit</h3>
+      <p>Every program is designed from day one for a commercial partner to take it to market. The VDP model brings strategics into the build early, not after the fact.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section style="max-width: 720px; margin: 0 auto; padding: 60px 24px 20px;">
+  <h2 style="font-family: 'DM Serif Display', serif; font-size: 20px; color: #1B3A5C; margin-bottom: 16px;">Sources</h2>
+  <p style="font-size: 13px; color: #6B6B6B; line-height: 1.8; margin-bottom: 10px;">1. Makower J, Meer A, Denend L. <a href="https://www.medtecheurope.org/wp-content/uploads/2015/09/01112010_FDA-impact-on-US-medical-technology-innovation_Backgrounder.pdf" target="_blank" style="color: #4A90D9; text-decoration: none;"><em>FDA Impact on U.S. Medical Technology Innovation: A Survey of Over 200 Medical Technology Companies.</em></a> Stanford University, November 2010.</p>
+  <p style="font-size: 13px; color: #6B6B6B; line-height: 1.8; margin-bottom: 10px;">2. Sertkaya A, Devries R, Jessup A, Beleche T. <a href="https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2796179" target="_blank" style="color: #4A90D9; text-decoration: none;"><em>Estimated Cost of Developing a Therapeutic Complex Medical Device in the US.</em></a> JAMA Network Open, 2022;5(9):e2231609.</p>
+  <p style="font-size: 13px; color: #6B6B6B; line-height: 1.8; margin-bottom: 10px;">3. Makower J et al. <a href="https://jamanetwork.com/journals/jama-health-forum/fullarticle/2807854" target="_blank" style="color: #4A90D9; text-decoration: none;"><em>Time From FDA Authorization to Medicare Coverage for Novel Technologies.</em></a> JAMA Health Forum, August 2023.</p>
+  <p style="font-size: 13px; color: #6B6B6B; line-height: 1.8; margin-bottom: 10px;">4. Eastern Research Group, Inc. <a href="https://aspe.hhs.gov/reports/cost-medical-device-development" target="_blank" style="color: #4A90D9; text-decoration: none;"><em>Evaluating the Potential Impacts of Different Clinical Trial Strategies on Therapeutic Complex Medical Device Development.</em></a> ASPE, U.S. HHS, 2022.</p>
+  <p style="font-size: 13px; color: #6B6B6B; line-height: 1.8; margin-bottom: 10px;">5. Jabil. <a href="https://www.jabil.com/blog/healthcare-product-development-cycle.html" target="_blank" style="color: #4A90D9; text-decoration: none;"><em>Digital Health Technology Trends Report &amp; Medical Device Development Timeline.</em></a> 2021.</p>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+  <p><strong>Boston Children's Hospital & The Pediatric Venture Studio</strong> · Impact, earned.</p>
+</section>
+
+</div><!-- end page-journey -->
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    var nav = document.getElementById('nav');
+    if (page === 'journey') {
+      nav.innerHTML = '<a onclick="showPage(\'framework\')">← Framework Outline</a>';
+    } else {
+      nav.innerHTML = '<a onclick="showPage(\'journey\')">The Journey →</a>';
+    }
+    window.scrollTo(0, 0);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.stage').forEach(stage => observer.observe(stage));
+</script>
+
+</body>
+</html>
